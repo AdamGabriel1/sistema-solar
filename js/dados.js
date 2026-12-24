@@ -2,6 +2,11 @@ import { USUARIO, CACHE_MS } from './config.js';
 
 const CHAVE = `sistema-solar:${USUARIO}`;
 
+// O GitHub não conhece a OFS e classifica esses repositórios como Shell, HTML etc.
+// Vale o nome (ofs-x, x-ofs, ofsplay) ou a sigla/nome da linguagem na descrição.
+const DA_OFS = /(^|-)ofs|obsidian[- ]fault/i;
+const eDaOfs = (r) => DA_OFS.test(r.name) || /\bofs\b|obsidian fault/i.test(r.description ?? '');
+
 const urlSegura = (valor) => (/^https?:\/\//i.test(valor ?? '') ? valor : null);
 
 /** Converte a resposta da API (ou do cache) para o formato do app e descarta itens inválidos. */
@@ -14,7 +19,7 @@ export function normalizar(lista) {
       description: typeof r.description === 'string' ? r.description.trim() : '',
       html_url: `https://github.com/${USUARIO}/${encodeURIComponent(r.name)}`,
       homepage: urlSegura(r.homepage),
-      language: typeof r.language === 'string' ? r.language : 'Outros',
+      language: eDaOfs(r) ? 'OFS' : typeof r.language === 'string' ? r.language : 'Outros',
       size: Math.max(0, Number(r.size) || 0),
       pushed_at: r.pushed_at,
       fork: r.fork === true,

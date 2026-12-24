@@ -57,3 +57,10 @@ test('normalizar descarta URL perigosa e item inválido', () => {
   assert.equal(r.html_url, 'https://github.com/AdamGabriel1/a');
   assert.equal(resto.length, 0);
 });
+
+test('repositórios da OFS ganham categoria própria', () => {
+  const de = (name, description = '') => normalizar([{ name, description, language: 'Shell', pushed_at: '2026-01-01T00:00:00Z' }])[0].language;
+  for (const nome of ['ofs-libs', 'blog-ofs', 'ofsplay', 'ofsweb', 'Obsidian-Fault-Script']) assert.equal(de(nome), 'OFS', nome);
+  assert.equal(de('outro', 'Escrito em OFS'), 'OFS');
+  assert.equal(de('rsh', 'Shell em Rust'), 'Shell');
+});

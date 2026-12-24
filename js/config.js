@@ -5,6 +5,7 @@ export const NOME = 'Adam Gabriel';
 export const CACHE_MS = 60 * 60 * 1000;
 
 export const CORES = {
+  OFS: '#9d6bff',
   Go: '#35c4e8',
   Rust: '#c98a5e',
   Shell: '#8fdc5a',
@@ -15,7 +16,7 @@ export const CORES = {
   CSS: '#e56bd0',
   'C#': '#2fb36f',
   C: '#9aa7b8',
-  Kotlin: '#b07cff',
+  Kotlin: '#ff9ecb',
   Nix: '#a9c4ff',
   Outros: '#cdc8b8',
 };

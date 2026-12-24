@@ -33,7 +33,7 @@ testes/               testes das regras e dos dados
 | No sistema solar | No GitHub |
 |---|---|
 | Tamanho do planeta | Tamanho do repositório, em escala comprimida |
-| Cor | Linguagem principal |
+| Cor | Linguagem principal; repositórios da OFS formam uma categoria própria |
 | Distância do sol | Data do último push: quanto mais recente, mais perto |
 | Mesma órbita | Push no mesmo dia, no fuso de quem visita |
 | Anel | O repositório tem um site cadastrado |
