@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Adam Gabriel, sistema solar de repositórios</title>
+  <meta name="description" content="Os repositórios públicos de Adam Gabriel no GitHub em forma de sistema solar interativo.">
+  <meta name="theme-color" content="#0d1440">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230d1440'/><circle cx='16' cy='16' r='6' fill='%23ffc857'/><ellipse cx='16' cy='16' rx='13' ry='5' fill='none' stroke='%23a9b2e6' stroke-width='1.5'/></svg>">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://api.github.com" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css">
+
+  <!-- Versões fixas. Para atualizar, troque o número aqui e rode os testes do README. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js"
+    }
+  }
+  </script>
+  <script type="module" src="js/principal.js"></script>
+</head>
+<body>
+  <canvas id="cena" tabindex="0" role="application"
+    aria-label="Sistema solar de repositórios. Setas esquerda e direita trocam de planeta, mais e menos controlam o zoom, espaço pausa as órbitas, Esc volta à visão geral."></canvas>
+  <div id="rotulos" aria-hidden="true"></div>
+
+  <header id="topo">
+    <div class="titulo">
+      <h1><a id="nome" target="_blank" rel="noopener">Adam Gabriel</a></h1>
+      <p id="resumo"></p>
+    </div>
+
+    <div class="busca">
+      <label class="oculto" for="busca">Buscar repositório</label>
+      <input id="busca" type="search" placeholder="Buscar repositório" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <button id="abrir-lista" type="button" aria-expanded="false" aria-controls="lista-area">Lista</button>
+    </div>
+
+    <div id="linguagens" role="group" aria-label="Filtrar por linguagem"></div>
+
+    <section id="lista-area" aria-label="Repositórios" hidden>
+      <p id="aviso-3d" hidden></p>
+      <p id="contagem" role="status"></p>
+      <ul id="lista"></ul>
+      <button id="limpar" type="button" hidden>Limpar busca e filtro</button>
+    </section>
+  </header>
+
+  <aside id="painel" aria-labelledby="painel-nome" hidden>
+    <button id="fechar" type="button" aria-label="Fechar e voltar à visão geral">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
+    </button>
+    <h2 id="painel-nome" tabindex="-1"></h2>
+    <p id="painel-descricao"></p>
+    <dl id="painel-dados"></dl>
+    <div class="acoes">
+      <a id="painel-github" class="principal" target="_blank" rel="noopener">Ver no GitHub</a>
+      <a id="painel-site" target="_blank" rel="noopener">Abrir site</a>
+    </div>
+    <div class="navegacao">
+      <button id="anterior" type="button">Anterior</button>
+      <button id="proximo" type="button">Próximo</button>
+    </div>
+  </aside>
+
+  <footer id="rodape">
+    <button id="pausar" type="button">Pausar órbitas</button>
+    <button id="geral" type="button">Visão geral</button>
+    <p id="origem"><span id="origem-texto"></span> <button id="atualizar" type="button">Atualizar</button></p>
+  </footer>
+
+  <p id="anuncio" class="oculto" aria-live="polite"></p>
+
+  <div id="carregando" role="status">
+    <div class="orbita" aria-hidden="true"></div>
+    <p id="carregando-texto">Carregando</p>
+    <progress id="carregando-barra" max="100" value="5" aria-label="Progresso do carregamento"></progress>
+  </div>
+
+  <noscript>
+    <p class="sem-js">Este portfólio precisa de JavaScript. Os projetos também estão em
+      <a href="https://github.com/AdamGabriel1?tab=repositories">github.com/AdamGabriel1</a>.</p>
+  </noscript>
+</body>
+</html>
