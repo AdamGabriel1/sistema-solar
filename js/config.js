@@ -4,28 +4,29 @@ export const NOME = 'Adam Gabriel';
 // A API pública do GitHub aceita 60 pedidos por hora por IP. O cache evita gastar esse limite.
 export const CACHE_MS = 60 * 60 * 1000;
 
+// Só tons frios, da paleta do portfólio. O nome da linguagem aparece no filtro e no painel.
 export const CORES = {
-  OFS: '#9d6bff',
-  Go: '#35c4e8',
-  Rust: '#c98a5e',
-  Shell: '#8fdc5a',
-  Python: '#f2cf4a',
-  TypeScript: '#4a7dff',
-  JavaScript: '#f59a23',
-  HTML: '#f2545b',
-  CSS: '#e56bd0',
-  'C#': '#2fb36f',
-  C: '#9aa7b8',
-  Kotlin: '#ff9ecb',
+  OFS: '#a78bfa',
+  Go: '#b5e3ea',
+  Rust: '#8fa3bd',
+  Shell: '#7ccbb9',
+  Python: '#f2fbfd',
+  TypeScript: '#5b8def',
+  JavaScript: '#7fc4f0',
+  HTML: '#8f86e0',
+  CSS: '#c9b4ec',
+  'C#': '#3f9f97',
+  C: '#6f7b8c',
+  Kotlin: '#d6c6f5',
   Nix: '#a9c4ff',
-  Outros: '#cdc8b8',
+  Outros: '#4f6786',
 };
 
 /** Número estável por nome: o mesmo repositório tem sempre a mesma aparência. */
 export const semente = (nome) => [...nome].reduce((h, c) => (h * 31 + c.codePointAt(0)) % 9973, 7);
 
 export const corDaLinguagem = (linguagem) =>
-  CORES[linguagem] ?? `hsl(${semente(linguagem) % 360} 65% 65%)`;
+  CORES[linguagem] ?? `hsl(${180 + semente(linguagem) % 90} 45% 68%)`;
 
 /*
  * TROCA POR MODELOS .glb

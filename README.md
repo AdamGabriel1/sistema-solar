@@ -101,3 +101,7 @@ gh repo create sistema-solar --public --source=. --push
 No repositório, abra Settings, Pages, escolha "Deploy from a branch", `main` e `/ (root)`. O endereço será `https://adamgabriel1.github.io/sistema-solar/`.
 
 **Vercel ou Netlify:** importe o repositório, sem comando de build, com a raiz como pasta de saída.
+
+## Visual
+
+Visual: `css/tokens.css`, `components.css` e `tema.css` são cópias do design system do [portfolio](https://github.com/AdamGabriel1/portfolio) usadas no blog. Só `css/estilo.css` é deste site. O tema claro muda a interface; o espaço continua escuro.

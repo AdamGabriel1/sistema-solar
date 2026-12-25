@@ -7,7 +7,7 @@ import * as shaders from './shaders.js';
 
 const ABERTURA = 45;
 const TAN = Math.tan(THREE.MathUtils.degToRad(ABERTURA / 2));
-const FUNDO = '#0d1440';
+const FUNDO = '#090b0f';
 const formatoDia = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short', year: 'numeric' });
 
 /**
@@ -50,7 +50,7 @@ export async function criarCena({ canvas, rotulos, sistema, reduzir, aoEscolher 
     const pontos = new THREE.EllipseCurve(0, 0, orbita.raio, orbita.raio).getPoints(200);
     const linha = new THREE.LineLoop(
       new THREE.BufferGeometry().setFromPoints(pontos).rotateX(Math.PI / 2),
-      new THREE.LineBasicMaterial({ color: '#a9b2e6', transparent: true, opacity: 0.34 }),
+      new THREE.LineBasicMaterial({ color: '#6c84a3', transparent: true, opacity: 0.45 }),
     );
     cena.add(linha);
     const de = formatoDia.format(orbita.de);
@@ -110,7 +110,7 @@ export async function criarCena({ canvas, rotulos, sistema, reduzir, aoEscolher 
   async function carregarModelos() {
     const pedidos = Object.entries(MODELOS);
     if (!pedidos.length) return;
-    cena.add(new THREE.PointLight('#fff1d6', 3, 0, 0), new THREE.AmbientLight('#a9b2e6', 0.7));
+    cena.add(new THREE.PointLight('#f2fbfd', 3, 0, 0), new THREE.AmbientLight('#6c84a3', 0.7));
     const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
     const carregador = new GLTFLoader();
     for (const [nome, url] of pedidos) {
@@ -414,10 +414,10 @@ function criarBrilho() {
   tela.width = tela.height = 256;
   const ctx = tela.getContext('2d');
   const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
-  g.addColorStop(0.0, 'rgba(255,200,87,.9)');
-  g.addColorStop(0.32, 'rgba(255,170,70,.42)');
-  g.addColorStop(0.6, 'rgba(255,140,60,.1)');
-  g.addColorStop(1.0, 'rgba(255,120,50,0)');
+  g.addColorStop(0.0, 'rgba(210,240,246,.8)');
+  g.addColorStop(0.32, 'rgba(181,227,234,.32)');
+  g.addColorStop(0.6, 'rgba(108,132,163,.1)');
+  g.addColorStop(1.0, 'rgba(108,132,163,0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 256, 256);
   const textura = new THREE.CanvasTexture(tela);
@@ -441,7 +441,7 @@ function criarEstrelas(total) {
   const redondo = new THREE.CanvasTexture(disco);
 
   const grupo = new THREE.Group();
-  const cores = ['#ffffff', '#cfd6ff', '#ffe3b8', '#a9c4ff'].map((c) => new THREE.Color(c));
+  const cores = ['#ffffff', '#b5e3ea', '#eef2f6', '#6c84a3'].map((c) => new THREE.Color(c));
   const camada = (quantidade, tamanho) => {
     const pos = new Float32Array(quantidade * 3);
     const cor = new Float32Array(quantidade * 3);

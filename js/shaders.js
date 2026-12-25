@@ -84,9 +84,9 @@ export const sol = {
     ${RUIDO}
     void main() {
       float n = camadas(vLocal * 3.5 + vec3(0.0, uTempo * 0.08, uTempo * 0.05));
-      vec3 cor = mix(vec3(0.95, 0.28, 0.05), vec3(1.0, 0.72, 0.22), smoothstep(0.32, 0.62, n));
+      vec3 cor = mix(vec3(0.15, 0.36, 0.52), vec3(0.72, 0.92, 0.96), smoothstep(0.32, 0.62, n));
       float frente = max(dot(normalize(vNormalMundo), normalize(cameraPosition - vMundo)), 0.0);
-      gl_FragColor = vec4(mix(vec3(1.0, 0.55, 0.15), cor, frente) * 1.1, 1.0);
+      gl_FragColor = vec4(mix(vec3(0.46, 0.76, 0.84), cor, frente) * 1.1, 1.0);
       #include <colorspace_fragment>
     }
   `,

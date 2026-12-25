@@ -1,15 +1,25 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Adam Gabriel, sistema solar de repositórios</title>
   <meta name="description" content="Os repositórios públicos de Adam Gabriel no GitHub em forma de sistema solar interativo.">
-  <meta name="theme-color" content="#0d1440">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230d1440'/><circle cx='16' cy='16' r='6' fill='%23ffc857'/><ellipse cx='16' cy='16' rx='13' ry='5' fill='none' stroke='%23a9b2e6' stroke-width='1.5'/></svg>">
+  <meta name="theme-color" content="#090b0f">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://api.github.com" crossorigin>
-  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/tema.css">
+<link rel="stylesheet" href="css/estilo.css">
+<script>
+  /* Aplica o tema salvo antes da primeira pintura; a chave é a mesma do portfólio e do blog. */
+  (function () { var t = null; try { t = localStorage.getItem('tema-preferido'); } catch (e) {} document.documentElement.setAttribute('data-theme', t || 'dark'); })();
+</script>
 
   <!-- Versões fixas. Para atualizar, troque o número aqui e rode os testes do README. -->
   <script type="importmap">
@@ -24,12 +34,16 @@
   <script type="module" src="js/principal.js"></script>
 </head>
 <body>
+<header class="site-header"><div class="container">
+  <a class="brand" href="./"><span class="logo" aria-hidden="true">S</span>Adam Gabriel — Sistema</a>
+  <nav class="nav-links" aria-label="Meus sites"><a href="../minha-mesa/">Mesa</a><a href="../arvore-das-distros/">Distros</a><a href="../estratos-de-estudo/">Estudos</a><a href="../curriculo-terminal/">Currículo</a><a href="../rio-acima/">Rio</a><a href="../raio-x/">Raio-X</a><a href="./" aria-current="page">Sistema</a><a href="https://adamgabriel1.github.io/portfolio/">Portfólio</a><button id="theme-toggle" class="icon-btn" type="button" aria-label="Ativar tema claro">☀</button></nav>
+</div></header>
   <canvas id="cena" tabindex="0" role="application"
     aria-label="Sistema solar de repositórios. Setas esquerda e direita trocam de planeta, mais e menos controlam o zoom, espaço pausa as órbitas, Esc volta à visão geral."></canvas>
-  <div id="rotulos" aria-hidden="true"></div>
+  <div id="rotulos" data-theme="dark" aria-hidden="true"></div>
 
   <header id="topo">
-    <div class="titulo">
+    <div class="titulo" data-theme="dark">
       <h1><a id="nome" target="_blank" rel="noopener">Adam Gabriel</a></h1>
       <p id="resumo"></p>
     </div>
@@ -40,7 +54,7 @@
       <button id="abrir-lista" type="button" aria-expanded="false" aria-controls="lista-area">Lista</button>
     </div>
 
-    <div id="linguagens" role="group" aria-label="Filtrar por linguagem"></div>
+    <div id="linguagens" data-theme="dark" role="group" aria-label="Filtrar por linguagem"></div>
 
     <section id="lista-area" aria-label="Repositórios" hidden>
       <p id="aviso-3d" hidden></p>
@@ -70,7 +84,7 @@
   <footer id="rodape">
     <button id="pausar" type="button">Pausar órbitas</button>
     <button id="geral" type="button">Visão geral</button>
-    <p id="origem"><span id="origem-texto"></span> <button id="atualizar" type="button">Atualizar</button></p>
+    <p id="origem" data-theme="dark"><span id="origem-texto"></span> <button id="atualizar" type="button">Atualizar</button></p>
   </footer>
 
   <p id="anuncio" class="oculto" aria-live="polite"></p>
@@ -85,5 +99,6 @@
     <p class="sem-js">Este portfólio precisa de JavaScript. Os projetos também estão em
       <a href="https://github.com/AdamGabriel1?tab=repositories">github.com/AdamGabriel1</a>.</p>
   </noscript>
+<script type="module" src="js/tema.js"></script>
 </body>
 </html>

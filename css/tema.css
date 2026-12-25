@@ -1,0 +1,91 @@
+/* Tema monocromático: carregado por último, sobrepõe style.css e design-system/.
+   Para voltar ao visual anterior, remova o <link> deste arquivo. */
+:root, [data-theme="dark"] {
+  --bg: #08080a; --bg-alt: #0e0e11; --surface: rgba(255,255,255,0.04); --surface-solid: #151518;
+  --border: rgba(255,255,255,0.1); --text: #f2f2f4; --muted: #9b9ba3;
+  --electric: #85858f; --cyan: #e6e6ea; --cyan-text: #e6e6ea; --pink: #ff4d5e;
+  --electric-soft: rgba(255,255,255,0.07); --cyan-soft: rgba(255,255,255,0.07);
+  --gradient: linear-gradient(120deg, #ffffff, #a4a4ae); --on-accent: #08080a;
+  --radius: 20px;
+}
+[data-theme="light"] {
+  --bg: #f4f4f5; --bg-alt: #ebebed; --surface: rgba(0,0,0,0.035); --surface-solid: #ffffff;
+  --border: rgba(0,0,0,0.12); --text: #111114; --muted: #55555e;
+  --electric: #5f5f69; --cyan: #111114; --cyan-text: #111114; --pink: #c8102e;
+  --electric-soft: rgba(0,0,0,0.05); --cyan-soft: rgba(0,0,0,0.05);
+  --gradient: linear-gradient(120deg, #111114, #55555e); --on-accent: #ffffff;
+}
+
+/* hero centralizado, com estrelas */
+.orb { display: none; }
+.hero-vignette {
+  background:
+    radial-gradient(1px 1px at 20px 30px, var(--muted), transparent) 0 0 / 190px 170px,
+    radial-gradient(1px 1px at 90px 110px, var(--muted), transparent) 0 0 / 270px 230px,
+    radial-gradient(ellipse at center, transparent 30%, var(--bg) 95%);
+}
+.hero-content { text-align: center; }
+.hero-title { font-size: clamp(1.9rem, 6vw, 4.2rem); font-weight: 500; text-transform: uppercase; letter-spacing: 0.18em; line-height: 1.2; }
+.hero-title .line-inner { background: var(--gradient); -webkit-background-clip: text; background-clip: text; }
+.hero-role { text-transform: uppercase; letter-spacing: 0.14em; }
+.hero-lead { margin-inline: auto; }
+.hero-actions { justify-content: center; }
+.hero-stats { margin-inline: auto; }
+
+/* botões em pílula */
+.btn { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.82rem; }
+.btn-primary, .btn-primary:hover { box-shadow: none; }
+.btn-primary:hover { opacity: 0.88; }
+.btn-ghost { border-color: var(--text); }
+.btn-ghost:hover { background: var(--surface); border-color: var(--text); }
+
+/* painéis de vidro */
+.card, .skill-group, .about-card, .contact-card, .blog-card, .cert-item {
+  background: linear-gradient(160deg, var(--surface), transparent), color-mix(in srgb, var(--surface-solid) 70%, transparent);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.card:hover { border-color: var(--electric); }
+.card-glow { background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), var(--surface), transparent 65%); }
+.stack-list li, [data-theme="light"] .stack-list li { background: var(--electric-soft); color: var(--muted); }
+.tag-featured { border-color: var(--electric); }
+.proc-glow { filter: grayscale(1); }
+#cursor-ring { border-color: var(--electric); }
+.timeline-dot { box-shadow: none; }
+@media (max-height: 1000px) { .scroll-hint { display: none; } }
+.btn-primary { color: var(--on-accent); }
+.card-waves { opacity: 0.3; }
+
+/* específico deste site */
+body {
+  background-image: radial-gradient(1px 1px at 20px 30px, var(--border), transparent), radial-gradient(1px 1px at 90px 110px, var(--border), transparent);
+  background-size: 190px 170px, 270px 230px;
+}
+.post-card { backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.post-card:hover { border-color: var(--electric); }
+.hero h1 { text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; background: var(--gradient); -webkit-background-clip: text; background-clip: text; }
+.logo { background: var(--gradient); color: var(--on-accent); }
+.hero > * { margin-inline: auto; text-align: center; }
+
+/* detalhes frios: ardósia, gelo e cinza médio */
+:root, [data-theme="dark"] {
+  --bg: #090b0f; --bg-alt: #0e1116; --surface: rgba(148,170,200,0.06); --surface-solid: #141920;
+  --border: rgba(125,148,180,0.22); --text: #eef2f6; --muted: #969da8;
+  --electric: #6c84a3; --cyan: #b5e3ea; --cyan-text: #b5e3ea; --pink: #b5e3ea;
+  --electric-soft: rgba(108,132,163,0.18); --cyan-soft: rgba(181,227,234,0.12);
+  --gradient: linear-gradient(120deg, #f2fbfd, #b5e3ea 45%, #6c84a3);
+}
+.btn-ghost { border-color: var(--electric); }
+.btn-ghost:hover { border-color: var(--cyan); }
+.tl-tags li, .stack-list li { border: 1px solid var(--border); color: var(--cyan); }
+
+/* versão clara da paleta fria (precisa vir depois do bloco escuro) */
+[data-theme="light"] {
+  --bg: #f1f4f7; --bg-alt: #e7ecf1; --surface: rgba(60,85,115,0.05); --surface-solid: #ffffff;
+  --border: rgba(60,85,115,0.2); --text: #121922; --muted: #535c68;
+  --electric: #4f6786; --cyan: #1f6470; --cyan-text: #1f6470; --pink: #1f6470;
+  --electric-soft: rgba(79,103,134,0.12); --cyan-soft: rgba(31,100,112,0.1);
+  --gradient: linear-gradient(120deg, #121922, #3d5a7a 55%, #1f6470);
+}
+
+#contador-posts { display: block; width: 100%; text-align: center; }
