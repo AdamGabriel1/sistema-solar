@@ -105,3 +105,7 @@ No repositório, abra Settings, Pages, escolha "Deploy from a branch", `main` e 
 ## Visual
 
 Visual: `css/tokens.css`, `components.css` e `tema.css` são cópias do design system do [portfolio](https://github.com/AdamGabriel1/portfolio) usadas no blog. Só `css/estilo.css` é deste site. O tema claro muda a interface; o espaço continua escuro.
+
+## Licença
+
+MIT. Veja [LICENSE](LICENSE).
